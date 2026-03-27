@@ -1,5 +1,10 @@
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Literal
+
+
+# Seuils de confiance (ajustables empiriquement)
+BUBBLE_CONFIDENCE_THRESHOLD = 0.6  # En dessous : bulle à revoir
+OCR_CONFIDENCE_THRESHOLD = 0.7     # En dessous : texte OCR à revoir
 
 
 @dataclass
@@ -12,14 +17,14 @@ class BubbleBox:
 
     @property
     def needs_review(self) -> bool:
-        return self.confidence < 0.6
+        return self.confidence < BUBBLE_CONFIDENCE_THRESHOLD
 
 
 @dataclass
 class FontMeta:
     size_px: int
     bold: bool
-    color: tuple  # RGB (r, g, b)
+    color: tuple[int, int, int]  # RGB (r, g, b)
 
 
 @dataclass
@@ -32,7 +37,7 @@ class BubbleData:
     ocr_confidence: float = 1.0
 
     def __post_init__(self):
-        if self.box.needs_review or self.ocr_confidence < 0.7:
+        if self.box.needs_review or self.ocr_confidence < OCR_CONFIDENCE_THRESHOLD:
             self.status = "needs_review"
 
 
