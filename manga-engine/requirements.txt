@@ -1,0 +1,20 @@
+fastapi==0.115.0
+uvicorn[standard]==0.30.6
+# pillow 12.1.1 used (10.4.0 has no prebuilt wheel for Python 3.14)
+pillow==12.1.1
+easyocr==1.7.1
+ultralytics==8.2.0
+# opencv-python-headless installed by easyocr; opencv-python also installed by ultralytics
+opencv-python==4.13.0.92
+deepl==1.18.0
+# py7zr requires pyppmd which needs gcc/make (not available); install separately after: sudo dnf install gcc make
+# py7zr==0.21.1
+rarfile==4.2
+# pymupdf 1.27.2.2 used (1.24.9 requires make to build from source on Python 3.14)
+pymupdf==1.27.2.2
+# iopaint incompatible with Python 3.14 (KeyError: '__version__'); install after Python 3.12 venv or once fixed upstream
+# iopaint==1.3.3
+python-dotenv==1.0.1
+pytest==8.3.2
+pytest-asyncio==0.23.8
+httpx==0.27.2
