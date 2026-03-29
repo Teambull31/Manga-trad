@@ -3,6 +3,7 @@ import '@testing-library/jest-dom/vitest'
 window.api = {
   platform: 'linux',
   openFiles: vi.fn(),
+  createProject: vi.fn(),
   saveProject: vi.fn(),
   loadProject: vi.fn(),
   readImageAsBase64: vi.fn(),
