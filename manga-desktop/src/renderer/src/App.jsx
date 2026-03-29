@@ -1,9 +1,11 @@
+import useProjectStore from './store/useProjectStore'
+import ImportView from './components/ImportView'
+import ProjectView from './components/ProjectView'
+
 function App() {
-  return (
-    <div className="flex items-center justify-center min-h-screen">
-      <h1 className="text-3xl font-bold text-indigo-400">MangaTrad</h1>
-    </div>
-  )
+  const view = useProjectStore((s) => s.view)
+
+  return view === 'project' ? <ProjectView /> : <ImportView />
 }
 
 export default App
